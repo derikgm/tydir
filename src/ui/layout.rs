@@ -8,7 +8,7 @@ use ratatui::{
 
 use crate::app::{App, Tab};
 
-use super::{add, detail, downloads, history, queue};
+use super::{add, detail, downloads, history, queue, quick_add};
 
 /// Overall layout, matching the design in `contexto.txt`:
 ///
@@ -29,7 +29,7 @@ pub fn render_layout(frame: &mut Frame, app: &App) {
         .constraints([
             Constraint::Length(3), // title bar with stats
             Constraint::Length(1), // topbar with tabs
-            Constraint::Min(10),  // main content
+            Constraint::Min(8),   // main content
             Constraint::Length(4), // detail panel
             Constraint::Length(1), // help bar
         ])
@@ -47,6 +47,11 @@ pub fn render_layout(frame: &mut Frame, app: &App) {
 
     detail::render(frame, app, chunks[3]);
     render_help_bar(frame, app, chunks[4]);
+
+    // The quick-add modal is drawn last so it sits on top of everything else.
+    if app.quick_add_open {
+        quick_add::render(frame, app, frame.area());
+    }
 }
 
 /// Top title bar: app name on the left, job counters and speed on the right.
@@ -78,8 +83,20 @@ fn render_title_bar(frame: &mut Frame, app: &App, area: Rect) {
         Style::default().fg(Color::Green),
     );
 
-    let line = Line::from(vec![left, mid, right]);
-    let para = Paragraph::new(line).alignment(Alignment::Left);
+    // The status message, when present, is shown next to the counters.
+    let status = match &app.status_message {
+        Some(msg) => Span::styled(
+            format!(" {} ", msg),
+            Style::default().fg(Color::Yellow),
+        ),
+        None => Span::raw(""),
+    };
+
+    let line = Line::from(vec![left, mid, status, right]);
+    let block = Block::default()
+        .borders(Borders::ALL)
+        .border_style(Style::default().fg(Color::Cyan));
+    let para = Paragraph::new(line).alignment(Alignment::Left).block(block);
     frame.render_widget(para, area);
 }
 
@@ -114,7 +131,9 @@ fn render_topbar(frame: &mut Frame, app: &App, area: Rect) {
     ));
 
     let line = Line::from(spans);
-    let para = Paragraph::new(line).block(Block::default().borders(Borders::TOP));
+    // No border here: the area is a single line, so a top border would push
+    // the tab labels out of view.
+    let para = Paragraph::new(line).style(Style::default().bg(Color::DarkGray));
     frame.render_widget(para, area);
 }
 

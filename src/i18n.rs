@@ -182,6 +182,29 @@ impl Lang {
         }
     }
 
+    // ── Quick add modal ─────────────────────────────────────────
+
+    pub fn quick_add_title(&self) -> &'static str {
+        match self {
+            Lang::Es => " ⚡ Opción rápida — añadir enlace ",
+            Lang::En => " ⚡ Quick add — add link ",
+        }
+    }
+
+    pub fn quick_add_input_title(&self) -> &'static str {
+        match self {
+            Lang::Es => " URL ",
+            Lang::En => " URL ",
+        }
+    }
+
+    pub fn quick_add_hint(&self) -> &'static str {
+        match self {
+            Lang::Es => "Enter para agregar · Esc para cancelar\nPuedes pegar varios enlaces, uno por línea.",
+            Lang::En => "Enter to add · Esc to cancel\nYou can paste several links, one per line.",
+        }
+    }
+
     // ── Detail panel ────────────────────────────────────────────
 
     pub fn detail_title(&self) -> &'static str {
@@ -245,8 +268,8 @@ impl Lang {
 
     pub fn help_bar(&self) -> &'static str {
         match self {
-            Lang::Es => "↑↓ navegar  ↵ expandir  Esp pausar  x cancelar  r reintentar  d quitar  a añadir  s subtítulos  / filtrar  l log  ? ayuda  q salir",
-            Lang::En => "↑↓ navigate  ↵ expand  Space pause  x cancel  r retry  d remove  a add  s subs  / filter  l log  ? help  q quit",
+            Lang::Es => "↑↓ sección  j/k mover  a añadir rápido  l idioma  q salir",
+            Lang::En => "↑↓ section  j/k move  a quick add  l language  q quit",
         }
     }
 

@@ -4,6 +4,7 @@ pub mod downloads;
 pub mod history;
 pub mod layout;
 pub mod queue;
+pub mod quick_add;
 
 use ratatui::Frame;
 

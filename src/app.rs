@@ -91,6 +91,10 @@ pub struct App {
     pub url_input: String,
     pub status_message: Option<String>,
     pub lang: Lang,
+    /// Whether the quick-add modal is open.
+    pub quick_add_open: bool,
+    /// Section to restore when the quick-add modal is closed.
+    pub tab_before_quick_add: Tab,
 }
 
 #[allow(dead_code)]
@@ -104,7 +108,23 @@ impl App {
             url_input: String::new(),
             status_message: None,
             lang: Lang::Es,
+            quick_add_open: false,
+            tab_before_quick_add: Tab::Downloads,
         }
+    }
+
+    /// Opens the quick-add modal from any section.
+    pub fn open_quick_add(&mut self) {
+        self.tab_before_quick_add = self.active_tab;
+        self.quick_add_open = true;
+        self.url_input.clear();
+    }
+
+    /// Closes the quick-add modal and returns to the previous section.
+    pub fn close_quick_add(&mut self) {
+        self.quick_add_open = false;
+        self.url_input.clear();
+        self.active_tab = self.tab_before_quick_add;
     }
 
     pub fn toggle_lang(&mut self) {

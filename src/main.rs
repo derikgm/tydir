@@ -49,23 +49,56 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 
 fn handle_key(app: &mut App, code: KeyCode, conn: &Connection, config: &Config) {
+    // While the quick-add modal is open, every key goes to it.
+    if app.quick_add_open {
+        match code {
+            KeyCode::Esc => app.close_quick_add(),
+            KeyCode::Enter => {
+                if !app.url_input.trim().is_empty() {
+                    add_url(app, conn, config);
+                    app.close_quick_add();
+                    // add_url switches to the queue view; close_quick_add
+                    // restores the previous tab, so set it again afterwards.
+                    app.active_tab = Tab::Queue;
+                    app.selected_index = 0;
+                }
+            }
+            KeyCode::Backspace => {
+                app.url_input.pop();
+            }
+            KeyCode::Char(c) => app.url_input.push(c),
+            _ => {}
+        }
+        return;
+    }
+
+    // The "Add" section has its own always-visible input, so it captures text.
+    let typing = app.active_tab == Tab::Add;
+
     match code {
         KeyCode::Char('q') => {
-            if app.active_tab != Tab::Add {
-                app.quit();
-            } else {
+            if typing {
                 app.url_input.push('q');
+            } else {
+                app.quit();
+            }
+        }
+        KeyCode::Char('a') => {
+            if typing {
+                app.url_input.push('a');
+            } else {
+                app.open_quick_add();
             }
         }
         KeyCode::Char('l') => {
-            if app.active_tab != Tab::Add {
-                app.toggle_lang();
-            } else {
+            if typing {
                 app.url_input.push('l');
+            } else {
+                app.toggle_lang();
             }
         }
         KeyCode::Esc => {
-            if app.active_tab == Tab::Add {
+            if typing {
                 app.active_tab = Tab::Downloads;
                 app.url_input.clear();
             } else {
@@ -82,17 +115,17 @@ fn handle_key(app: &mut App, code: KeyCode, conn: &Connection, config: &Config) 
         KeyCode::Char('j') => app.select_next(),
         KeyCode::Char('k') => app.select_prev(),
         KeyCode::Enter => {
-            if app.active_tab == Tab::Add && !app.url_input.trim().is_empty() {
+            if typing && !app.url_input.trim().is_empty() {
                 add_url(app, conn, config);
             }
         }
         KeyCode::Backspace => {
-            if app.active_tab == Tab::Add {
+            if typing {
                 app.url_input.pop();
             }
         }
         KeyCode::Char(c) => {
-            if app.active_tab == Tab::Add {
+            if typing {
                 app.url_input.push(c);
             }
         }
