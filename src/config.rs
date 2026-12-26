@@ -16,7 +16,7 @@ impl Default for Config {
         let base = std::env::current_dir().unwrap_or_else(|_| PathBuf::from("."));
         Self {
             download_dir: base.join("downloads"),
-            db_path: base.join("tydr.db"),
+            db_path: base.join("tydir.db"),
             ytdlp_bin: "yt-dlp".to_string(),
             default_format: "bestvideo+bestaudio/best".to_string(),
             write_subs: false,

@@ -55,7 +55,7 @@ pub fn build_download_args(item: &DownloadItem, config: &Config) -> Vec<String> 
     // Progress output in a parseable format
     args.push("--newline".to_string());
     args.push("--progress-template".to_string());
-    args.push("[tydr-progress] %(progress._percent_str)s %(progress._speed_str)s %(progress._eta_str)s".to_string());
+    args.push("[tydir-progress] %(progress._percent_str)s %(progress._speed_str)s %(progress._eta_str)s".to_string());
 
     // URL goes last
     args.push(item.url.clone());

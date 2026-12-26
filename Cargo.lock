@@ -1697,7 +1697,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "tydr"
+name = "tydir"
 version = "0.1.0"
 dependencies = [
  "chrono",

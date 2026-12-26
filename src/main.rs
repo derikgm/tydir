@@ -237,7 +237,7 @@ fn parse_progress_output(stdout: &str) -> (f64, String, String) {
     let mut eta = String::new();
 
     for line in stdout.lines() {
-        if let Some(rest) = line.strip_prefix("[tydr-progress] ") {
+        if let Some(rest) = line.strip_prefix("[tydir-progress] ") {
             let parts: Vec<&str> = rest.split_whitespace().collect();
             if parts.len() >= 1 {
                 // Parse percentage like "45.2%"

@@ -13,7 +13,7 @@ use super::{add, detail, downloads, history, queue};
 /// Overall layout, matching the design in `contexto.txt`:
 ///
 /// ```text
-/// ┌─ tydr ──────────────── 4 trabajos · 2 activos ─── ↓ 1.2 MiB/s ─┐
+/// ┌─ tydir ─────────────── 4 trabajos · 2 activos ─── ↓ 1.2 MiB/s ─┐
 /// │ [A]ñadir  [Q] Cola  [L] Listas  [S] Subtítulos  [C] Config  [?] Ayuda │
 /// ├──────────────────────────────────────────────────────────────────┤
 /// │  ...content...                                                    │
@@ -66,7 +66,7 @@ fn render_title_bar(frame: &mut Frame, app: &App, area: Rect) {
         .unwrap_or("-");
 
     let left = Span::styled(
-        " tydr ",
+        " tydir ",
         Style::default().fg(Color::Cyan).add_modifier(Modifier::BOLD),
     );
     let mid = Span::styled(
