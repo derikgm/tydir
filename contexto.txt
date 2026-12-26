@@ -1,0 +1,19 @@
+UI de ejemplo
+
+┌─ tydn ───────────────────────────── 4 trabajos · 2 activos ──── ↓ 1.2 MiB/s ─┐
+│ [A]ñadir  [Q] Cola  [L] Listas  [S] Subtítulos  [C] Config  [?] Ayuda        │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ ▾ PLAYLIST «Música para programar»            12/32 · ██████░░░░ 38%         │
+│   ├─ 13  ● ███░░░░░  31%  3.1/9.8 MiB  480 KiB/s  ETA 00:18  Track 13 ...   │
+│   ├─ 14  ⋯ resolviendo...                                    Track 14 ...   │
+│   ├─ 15  ○ en cola                                           Track 15 ...   │
+│   └─ ...                                                                     │
+│ ▸ PLAYLIST «Conferencias»                     32/32 · ✓ completo             │
+│ ● Vídeo suelto: «Intro a ...»                  ✓ 1080p · 42.3 MiB            │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ DETALLE   id: dQw4w9WgXcQ · perfil: video 1080p · subs: es,en               │
+│           ruta: ~/Descargas/tydn/... · reintentos: 1 · log: [l]              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ ↑↓ navegar  ↵ expandir  Esp pausar  x cancelar  r reintentar  d quitar       │
+│ a añadir  s subtítulos  / filtrar  l log  ? ayuda  q salir                   │
+└──────────────────────────────────────────────────────────────────────────────┘
